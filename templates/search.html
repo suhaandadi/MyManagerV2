@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/styles.css">
+    <title>MyManager - Search Clients</title>
+</head>
+<body>
+
+    <h1>Search Clients</h1>
+    <hr>
+
+    <div class="search-container">
+        <form action="/search" method="GET">
+            <div class="search-box">
+                <input type="text" name="q" value="{{ query }}" placeholder="Search by name, email, or phone...">
+                <button type="submit">Search</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="results-container">
+        {% if query %}
+            <h2>Search Results for "{{ query }}"</h2>
+            {% if results %}
+                <table class="reminders-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for client in results %}
+                            <tr>
+                                <td>{{ client.name.title() }}</td>
+                                <td>{{ client.email }}</td>
+                                <td>{{ client.phone }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="no-reminders">No clients found matching your search.</p>
+            {% endif %}
+        {% endif %}
+
+        <br>
+        <div style="text-align: center;">
+        </div>
+    </div>
+
+</body>
+</html>

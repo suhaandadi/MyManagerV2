@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/styles.css">
+    <title>home</title>
+</head>
+<body>
+
+    <h1>MyManager</h1>
+    <hr>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="control-panel">
+        <div class="menu-section">
+            <h3>Client Management</h3>
+            <a href="/add_client"><button>Add Client</button></a>
+            <a href="/search"><button>Search Client</button></a>
+        </div>
+
+        <div class="menu-section">
+            <h3>Reminders</h3>
+            <a href="/add_reminder"><button>Add Reminder</button></a>
+        </div>
+    </div>
+
+    <br><hr><br>
+
+    <div class="reminders-container">
+        <h2>Reminders</h2>
+        {% if reminders %}
+            <table class="reminders-table">
+                <thead>
+                    <tr>
+                        <th>Client Name</th>
+                        <th>Date</th>
+                        <th>Note</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reminder in reminders %}
+                        <tr class="priority-{{ reminder.priority }}">
+                            <td>{{ reminder.name.title() }}</td>
+                            <td>{{ reminder.date }}</td>
+                            <td>{{ reminder.note }}</td>
+                            <td><strong>{{ reminder.priority }}</strong></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-reminders">You are all caught up.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
